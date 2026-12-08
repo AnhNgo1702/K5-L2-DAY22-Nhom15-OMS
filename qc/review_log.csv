@@ -19,3 +19,38 @@ d22_wb20.jpg,"R2_POSE_DIFFERENCE: compare geometry, attributes and visibility ag
 d22_wb08.jpg,AI_VISUAL_POSE_SEAT: adult skeleton S3 should be S5,open,"Leader: child at S3, adult at S5. Main pose incorrectly assigns both skeletons S3: change adult skeleton seat to S5. Enable can_review on child. Child seat is partly hidden by child; review child_seat occluded flag. Do not copy every R2 occluded flag automatically.",Leader; human confirmation pending
 d22_wb20.jpg,AI_VISUAL_POSE_SEAT: child skeleton S3 should be S5,open,Leader: child hips are in S5 child seat. Main OMS correctly uses S5; main pose incorrectly uses S3. Change skeleton seat to S5. Enable child can_review; retain empty S3 child seat. Inspect occlusion and point visibility before final export.,Leader; human confirmation pending
 d22_wb18.jpg,AI_VISUAL_BOX_EXTENT: inspect left shoe outside person box,open,Leader: infant in S3 child seat and empty S5 child seat. Enable child can_review. Current person bbox left edge is x=113; visible shoe appears to extend left to about x=70. Human must enlarge box to include visible body/shoe while excluding child-seat padding.,Leader; human confirmation pending
+d22_wb11.jpg,Người bên trái bị gán seat S1,fixed,Ngồi ghế bên trái ảnh nên là S3; camera không thấy S1,Vương
+d22_wb11.jpg,Người bên trái để belt unknown và bật occluded,fixed,Vùng ngực nhìn rõ không có dây chéo; không có vật che,Vương
+d22_wb11.jpg,Thiếu box person bên phải,fixed,Thêm box person seat S5,Vương
+d22_wb12.jpg,Thùng hộp bị gán lớp person,fixed,Là đồ vật nên đổi thành item seat S5,Vương
+d22_wb12.jpg,Người seat S3 thiếu belt và bật occluded,fixed,Không thấy dây chéo nên not_fastened; không có vật che,Vương
+d22_wb13.jpg,Thiếu box person của em bé,fixed,Thêm box person age child seat S3,Vương
+d22_wb13.jpg,Cờ occluded của child_seat đang có trẻ,open,Đã tắt cờ nhưng em bé che một phần ghế; cần chốt cách gán,Vương
+d22_wb14.jpg,Thừa một box person,fixed,Ảnh chỉ có một người ở S3,Vương
+d22_wb14.jpg,Người seat S3 để belt unknown và bật occluded,fixed,Không thấy dây chéo nên not_fastened; không có vật che,Vương
+d22_wb15.jpg,Trẻ bên phải bị gán age adult,fixed,Trẻ ngồi trong ghế trẻ nên là child,Vương
+d22_wb15.jpg,Thiếu box child_seat bên phải,fixed,Thêm box child_seat seat S5,Vương
+d22_wb15.jpg,Người lớn seat S3 để belt unknown và bật occluded,fixed,Đổi thành not_fastened và bỏ occluded,Vương
+d22_wb16.jpg,Ba lô bị gán lớp person,fixed,Là đồ vật nên đổi thành item seat S3,Vương
+d22_wb17.jpg,Thiếu box person của trẻ,fixed,Thêm box person age child seat S3,Vương
+d22_wb17.jpg,Cờ occluded của child_seat đang có trẻ,open,Đã tắt cờ nhưng trẻ che một phần ghế; cần chốt cách gán,Vương
+d22_wb18.jpg,Thiếu box person của em bé,fixed,Thêm box person age child seat S3,Vương
+d22_wb18.jpg,Cờ occluded của child_seat S3 đang có trẻ,open,Đã tắt cờ nhưng em bé che một phần ghế; cần chốt cách gán,Vương
+d22_wb18.jpg,child_seat trống seat S5 bị bật occluded,fixed,Không thấy vật che ghế,Vương
+d22_wb19.jpg,Ba lô bị gán lớp person,fixed,Là đồ vật nên đổi thành item seat S3,Vương
+d22_wb19.jpg,Người seat S5 thiếu belt và bật occluded,fixed,Không thấy dây chéo nên not_fastened; không có vật che,Vương
+d22_wb20.jpg,Thiếu box person của trẻ,fixed,Thêm box person age child,Vương
+d22_wb20.jpg,child_seat trống seat S3 bị bật occluded,fixed,Không thấy vật che ghế,Vương
+d22_wb20.jpg,Box person của trẻ ghi seat S3,fixed,Trẻ ngồi ghế bên phải ảnh nên là S5,Vương
+d22_wb13.jpg,Box trẻ chưa bật can_review,fixed,Trẻ ngồi ghế trẻ nên cần người xác nhận,Trí Anh
+d22_wb15.jpg,Box trẻ chưa bật can_review,fixed,Trẻ ngồi ghế trẻ nên cần người xác nhận,Trí Anh
+d22_wb17.jpg,Box trẻ chưa bật can_review,fixed,Trẻ ngồi ghế trẻ nên cần người xác nhận,Trí Anh
+d22_wb18.jpg,Box trẻ chưa bật can_review,fixed,Trẻ ngồi ghế trẻ nên cần người xác nhận,Trí Anh
+d22_wb20.jpg,Box trẻ chưa bật can_review,fixed,Trẻ ngồi ghế trẻ nên cần người xác nhận,Trí Anh
+d22_wb13.jpg,Em bé để belt not_fastened,fixed,Vùng thân tối không đủ căn cứ nên là unknown,Trí Anh
+d22_wb18.jpg,Nghi box person cắt mất giày bên trái,ignored,Kiểm lại box đã bao đủ phần chân nhìn thấy,Vương
+d22_wb08.jpg,Box trẻ chưa bật can_review,fixed,Trẻ ngồi ghế trẻ nên cần người xác nhận,Trí Anh
+d22_wb08.jpg,Skeleton người lớn bên phải ghi seat S3,fixed,Đổi thành S5 cho khớp box OMS,Trí Anh
+d22_wb09.jpg,Skeleton người bên phải ghi seat S3,fixed,Đổi thành S5 cho khớp box OMS,Vương
+d22_wb20.jpg,Skeleton trẻ bên phải ghi seat S3,fixed,Đổi thành S5 cho khớp box OMS,Trí Anh
+d22_wb13.jpg,Một số điểm pose để visible trong vùng tối,fixed,Chuyển các điểm không thấy rõ sang occluded,Trí Anh
