@@ -42,4 +42,4 @@ d22_wb19.jpg,Người seat S5 thiếu belt và bật occluded,fixed,Không thấ
 d22_wb20.jpg,Thiếu box person của trẻ,fixed,Thêm box person age child,Vương
 d22_wb20.jpg,child_seat trống seat S3 bị bật occluded,fixed,Không thấy vật che ghế,Vương
 d22_wb20.jpg,Box person của trẻ ghi seat S3,fixed,Trẻ ngồi ghế bên phải ảnh nên là S5,Vương
-d22_wb09.jpg,Skeleton người bên phải ghi seat S3,fixed,Đổi thành S5 cho khớp box OMS,Dũng
+d22_wb09.jpg,Skeleton người bên phải ghi seat S3,fixed,Đổi thành S5 cho khớp box OMS,Vương
