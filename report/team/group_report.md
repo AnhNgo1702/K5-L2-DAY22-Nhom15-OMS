@@ -54,4 +54,49 @@ Liên kết phiếu QC và review log. Ghi Release, Hold hoặc Rework cùng că
 
 ## Phân công và lệnh chạy lại
 
-Liên kết TEAM.md. Ghi lệnh dùng để chuẩn hóa, chạy checker và kiểm bài nộp.
+Danh sách thành viên và MSSV: [TEAM.md](../../TEAM.md).
+
+| Vai | Thành viên | Phần việc |
+|---|---|---|
+| A | Nguyễn Thái Dương | OMS `wb01`–`wb05`; pose `wb01`, `wb03`, `wb04`, `wb05` |
+| B | Nguyễn Tuấn Dũng | OMS `wb06`–`wb10`; pose `wb08`, `wb09`, `wb13`, `wb20` |
+| C | Nguyễn Quốc Vương | Sửa box OMS `wb11`–`wb20` từ nhãn khởi tạo |
+| D | Vũ Văn Thắng | Gán độc lập lần hai: OMS `wb08`, `wb11`, `wb13`, `wb15`, `wb17`; pose `wb08`, `wb13`, `wb20` |
+| E | Ngô Trí Anh | Review, phiếu QC, review log, quyết định bàn giao |
+
+Chạy từ gốc repo, dùng Python 3.10 trở lên.
+
+Cài môi trường (PowerShell; trên macOS/Linux kích hoạt bằng `source .venv/bin/activate`):
+
+```text
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m oms_lab preflight --config config/lab.yaml
+```
+
+Cài gói ảnh ca chiều, giải nén ngoài repo:
+
+```text
+python -m oms_lab install-pack --pack "../class-b-student"
+```
+
+Chuẩn hóa và chạy checker cho bản trước review, bản gán lần hai và bản sau review:
+
+```text
+python -m oms_lab normalize --input exports/before --manifest work/images.jsonl --out work/before
+python -m oms_lab check --input work/before --out reports/before --config config/lab.yaml
+python -m oms_lab normalize --input exports/r2 --manifest work/images.jsonl --out work/r2
+python -m oms_lab check --input work/r2 --out reports/r2 --config config/lab.yaml
+python -m oms_lab normalize --input exports/after --manifest work/images.jsonl --out work/after
+python -m oms_lab check --input work/after --out reports/after --config config/lab.yaml
+python -m oms_lab compare --before reports/before --after reports/after --out reports/compare
+```
+
+Kiểm bài nộp:
+
+```text
+python -m oms_lab strip-metadata
+python -m oms_lab verify-submission
+```
