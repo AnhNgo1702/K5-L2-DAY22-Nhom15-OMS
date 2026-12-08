@@ -7,6 +7,8 @@
 - Mã gói đề: class-b-student
 - URL fork: https://github.com/AnhNgo1702/K5-L23-DAY22-Nhom15-OMS
 
+Tên repo đích theo Level L2: `K5-L2-DAY22-Nhom15-OMS`. URL trên là địa chỉ hiện tại; cập nhật sau khi đổi tên repo trên GitHub.
+
 ## Thành viên
 
 | STT | Họ tên | MSSV | Vai trò và phần việc |
