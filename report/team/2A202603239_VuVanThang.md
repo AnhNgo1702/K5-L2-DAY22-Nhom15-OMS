@@ -39,13 +39,13 @@
 
 | Ảnh | Seat | Số điểm `visible` | Điểm `occluded` | Điểm `outside` | Scope |
 |---|---|---|---|---|---|
-| `d22_wb08.jpg` | `S3` | 16 | `5` (tai trái ảnh) | — | `IN_SCOPE` |
-| `d22_wb08.jpg` | `S5` | 12 | `5` (tai trái ảnh) | `14, 15, 16, 17` (gối, cổ chân dưới khung) | `IN_SCOPE` |
-| `d22_wb13.jpg` | `S3` | 10 | `1, 2, 3, 4, 5, 9, 11` | — | `IN_SCOPE` |
-| `d22_wb20.jpg` | `S5` | 16 | `4` (tai phải ảnh) | — | `IN_SCOPE` |
+| `d22_wb08.jpg` | `S3` | 16 | — | `5` (tai trái ảnh bị che sau mặt quay nghiêng) | `IN_SCOPE` |
+| `d22_wb08.jpg` | `S5` | 11 | `3` (mắt trái ảnh sát tóc mái) | `5` (tai trái ảnh), `14, 15, 16, 17` (gối, cổ chân dưới khung) | `IN_SCOPE` |
+| `d22_wb13.jpg` | `S3` | 10 | — | `1, 2, 3, 4, 5` (vùng đầu tối/quay đi), `9, 11` (tay trái ảnh lẫn bóng tối) | `OUT_OF_SCOPE` (10 khớp thân/tay/chân `visible`, thiếu mốc đầu rõ ràng) |
+| `d22_wb20.jpg` | `S5` | 16 | — | `4` (tai phải ảnh khuất sau mặt quay phải) | `IN_SCOPE` |
 
 ### 2. Ca khó đã giải quyết & Kiểm chéo
-- **Ca khó nổi bật (`d22_wb13.jpg` — cảnh cực tối & trẻ sơ sinh quay ngược):** Trên ảnh gốc vùng ghế `S3` gần như tối đen, chỉ thấy hai tất trắng. Sau khi tăng sáng cục bộ (gamma boost) để kiểm tra trực quan, xác định rõ trẻ sơ sinh nằm quay đầu xuống mép dưới-trái, lộ cổ/cằm và phần thân/tay/chân (`10` điểm khớp tay-thân-chân `visible`), còn các mốc mặt (`1..5`) bị tối sâu và thành nôi che nên không thể định vị ±5 px — do đó gán trạng thái `occluded` dựa trên đường bao đầu/cổ, đặt `belt=unknown`, `age=child`, `can_review=true`, đồng thời tuân thủ chặt quy tắc **ID chẵn = bên phải ảnh, ID lẻ = bên trái ảnh**. Ở ghế `S5` xác nhận rõ thùng hộp `item` không bị che (`occluded=0`).
+- **Ca khó nổi bật (`d22_wb13.jpg` — cảnh cực tối & trẻ sơ sinh quay ngược):** Trên ảnh gốc vùng ghế `S3` gần như tối đen, chỉ thấy hai tất trắng. Sau khi tăng sáng cục bộ (gamma boost) để kiểm tra trực quan, xác định rõ trẻ sơ sinh nằm quay đầu xuống mép dưới-trái với 10 điểm thân–tay phải ảnh–chân `visible` (`6, 7, 8, 10, 12..17`), còn các mốc mặt (`1..5`) và tay trái ảnh (`9, 11`) không đủ căn cứ định vị rõ nên đặt đúng quy tắc **`outside`** (`outside=1`, không đoán tọa độ), đồng thời đặt `belt=unknown`, `age=child`, `can_review=true`, tuân thủ quy tắc **ID chẵn = bên phải ảnh, ID lẻ = bên trái ảnh**. Ở ghế `S5` xác nhận rõ thùng hộp `item` không bị che (`occluded=0`).
 - **Xử lý chân ngoài khung & tay vắt chéo (`d22_wb08.jpg`):** Người lớn ở `S5` có hai đầu gối và cổ chân nằm ngoài cạnh dưới khung (`y > 639`) nên đặt `14, 15, 16, 17` ở trạng thái `outside` (`outside=1`, không đặt tọa độ visible giả). Trẻ ở `S3` giơ cẳng tay phải ảnh vắt ngang ngực nên giữ đúng chuỗi `6 → 8 → 10` ở phía phải ảnh thay vì nhầm sang tay trái ảnh.
 - **Ghế trẻ trống (`d22_wb17.jpg` & `d22_wb20.jpg`):** Ghế trẻ ở `S5` (`d22_wb17`) và `S3` (`d22_wb20`) đều trống nên chỉ có `child_seat`, không gán nhầm `person` hay skeleton giả.
 - **Kiểm chéo & công cụ hỗ trợ:** Bản R2 (`exports/r2/oms.xml`, `exports/r2/pose.xml`) đã được kiểm tra tự động bằng `oms_lab normalize` + `oms_lab check` với kết quả **0 ERROR** và đối chiếu trực quan từng ảnh qua overlay; sẵn sàng bàn giao reviewer (Trí Anh — Vai E) đối chiếu với lượt R1 (Dũng, Vương) ở CP3 và cập nhật vào `qc/review_log.csv`. Theo [RULES.md](../../RULES.md), quá trình gán có sử dụng trợ lý AI và script Python (Pillow/NumPy) tạo lưới tọa độ, ảnh tăng sáng và overlay kiểm duyệt; toàn bộ box, thuộc tính và 17 khớp đều được kiểm tra bằng mắt trên từng ảnh.
