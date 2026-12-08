@@ -46,11 +46,61 @@ Nhóm đã rà soát 4 ảnh calibration ở độ sáng gốc và ảnh tăng g
 
 ## Before/after và ca khó
 
-Ghi tên ảnh, mã annotation khi có, bất đồng giữa hai lượt gán và cách reviewer xử lý. Nêu trường hợp pose chưa đủ scope kèm bằng chứng.
+### Kết quả checker
+
+| Bản | Ảnh | Box | Skeleton | ERROR | REVIEW |
+|---|---:|---:|---:|---:|---|
+| `exports/before` | 20 | 41 | 10 | 0 | 9: 6 `R_CHILD_REVIEW_FLAG`, 2 `R_PENDING`, 1 `R_SCOPE` |
+| `exports/after` | 20 | 41 | 10 | 0 | 9: 8 `R_PENDING`, 1 `R_SCOPE` |
+
+### Thay đổi giữa hai bản
+
+| Ảnh | Annotation | Thay đổi |
+|---|---|---|
+| `wb08`, `wb13`, `wb15`, `wb17`, `wb18`, `wb20` | box `person` trẻ | bật `can_review` |
+| `wb13` | box `person` trẻ | `belt`: `not_fastened` → `unknown` (thân tối) |
+| `wb20` | `899305b791615060-b3` | `seat`: `S3` → `S5` |
+| `wb08`, `wb09`, `wb20` | skeleton người bên phải ảnh | `seat`: `S3` → `S5`, khớp box OMS |
+| `wb13` | `b3c031e8f6ed0651-p1` | chỉnh một số điểm, chuyển điểm không rõ sang `occluded`; đổi chỗ 8 cặp ID bị đảo trái/phải |
+| `wb08`, `wb13`, `wb15`, `wb17`, `wb18`, `wb20` | box `child_seat` có trẻ | bật `occluded` |
+| `wb09` | `5adaf6423f2118eb-p1` | điểm ID 6 đang nằm trên má: chuyển xuống vai (ước lượng), đặt `occluded` |
+
+Ba nhóm sửa cuối (đảo ID `wb13`, cờ `occluded`, vai `wb09`) được sửa trực tiếp trên XML trong `exports/after/`, không qua CVAT, nên task CVAT chưa phản ánh các sửa này.
+
+### Bất đồng giữa lượt một và lượt hai (R2)
+
+- **OMS** (`wb08`, `wb11`, `wb13`, `wb15`, `wb17`): hai lượt cùng số box, lớp, ghế, tuổi và `belt`. Khác biệt chủ yếu ở `occluded`.
+  - Ghế trẻ có trẻ ngồi: theo R2, đã bật `occluded`.
+  - Người chỉ bị mép ảnh cắt (`wb08`, `wb11`, `wb15`): giữ tắt vì không có vật che.
+  - Box trẻ ở `wb13` lệch nhau (IoU 0,84) và khác cờ `occluded`; giữ bản lượt một.
+- **Pose `wb13`:** 12/17 điểm khác trạng thái. R2 để `outside` cho đầu và tay; bản cuối giữ ước lượng `occluded` hoặc `visible`. Sau khi sửa lỗi đảo trái/phải, không còn điểm nào lệch quá 20 px.
+- **Pose `wb08`, `wb20`:** khác 1–2 điểm về trạng thái; `wb08` lệch vị trí hơn 20 px ở ID 12, 14 (trẻ) và ID 6, 13 (người lớn).
+
+### Ca khó và pose chưa đủ căn cứ
+
+- **`wb01` (`e8e680bd647e83b3-p1`), `UNCERTAIN_SCOPE`:** ảnh rất tối, người cúi đầu. Chỉ 4 điểm `visible` (6, 7, 8, 10), mốc đầu `occluded`. Giữ skeleton và box OMS.
+- **`wb13`:** trẻ sơ sinh nằm quay đầu về phía camera trong vùng tối. ID pose tính theo phía ảnh, nhưng bản trước đó đặt ID chẵn ở bên trái ảnh cho cả 8 cặp. Đã sửa ở bản cuối.
+- **`wb03`:** hai người trông trẻ nhưng không ngồi ghế trẻ nên gán `adult`; quai yếm không phải dây an toàn.
+- **`wb05`:** quai nôi che thân trẻ nên `belt=unknown`.
+- **`wb18`:** phần sáng bên trái bàn chân em bé là viền đệm ghế trẻ, không mở rộng box.
 
 ## QC và quyết định bàn giao
 
-Liên kết phiếu QC và review log. Ghi Release, Hold hoặc Rework cùng căn cứ.
+- Phiếu QC: [qc/qc_form.csv](../../qc/qc_form.csv): 8 mục `yes`.
+- Review log: [qc/review_log.csv](../../qc/review_log.csv): không còn dòng `open`.
+
+**Quyết định đề xuất: Release.**
+
+Căn cứ:
+
+- Bản cuối qua schema với 0 `ERROR`; `verify-submission` đạt.
+- Đối chiếu 20 ảnh không thấy người hoặc ghế trẻ bị sót.
+- Mọi box trẻ đã bật `can_review`; 8 `R_PENDING` còn lại là do cờ này.
+- Ghế của mọi skeleton khớp box OMS; ID pose đúng phía ảnh.
+- Cờ `occluded` của ghế trẻ đã thống nhất.
+- `R_SCOPE` còn lại ở `wb01` đã ghi lý do.
+
+Giới hạn: nhóm không có gold nên chưa tính được tỷ lệ lỗi box hay độ đúng thuộc tính. Phần đối chiếu ảnh cần trưởng nhóm xác nhận.
 
 ## Phân công và lệnh chạy lại
 

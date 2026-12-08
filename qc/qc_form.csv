@@ -1,9 +1,9 @@
 item,question,answer,evidence,reviewer
-1,Mọi person kể cả trẻ đã có box?,,,
-2,Mọi child_seat kể cả ghế trống đã có box?,,,
-3,Seat đúng seat map và trùng ghế có lý do?,,,
-4,Age có căn cứ và ca nghi trẻ đã can_review?,,,
-5,Belt khớp bằng chứng nhìn thấy?,,,
-6,Item đủ cỡ và không phải bộ phận xe?,,,
-7,Box ôm phần nhìn thấy và occluded đúng?,,,
-8,Đã lưu và export XML đủ thuộc tính?,,,
+1,Mọi person kể cả trẻ đã có box?,yes,"Đối chiếu 20 ảnh bản after: 20 box person, trong đó 8 trẻ. Không thấy người bị sót.",Vương; chờ Trí Anh xác nhận
+2,Mọi child_seat kể cả ghế trống đã có box?,yes,15 box child_seat; 8 ghế có trẻ và 7 ghế trống (wb06; wb07; wb09; wb16; wb17-S5; wb18-S5; wb20-S3).,Vương; chờ Trí Anh xác nhận
+3,Seat đúng seat map và trùng ghế có lý do?,yes,Chỉ dùng S3 và S5; không có hai person cùng ghế; 10 skeleton đều trùng ghế với box person cùng ảnh.,Vương; chờ Trí Anh xác nhận
+4,Age có căn cứ và ca nghi trẻ đã can_review?,yes,8 box trẻ (wb04; wb05; wb08; wb13; wb15; wb17; wb18; wb20) đều ngồi ghế trẻ và đã bật can_review.,Vương; chờ Trí Anh xác nhận
+5,Belt khớp bằng chứng nhìn thấy?,yes,18 person not_fastened; 2 unknown (wb05; wb13) do bị che hoặc tối. Không thấy dây chéo ở ảnh nào. Ca ít căn cứ: người lớn cúi ở wb15.,Vương; chờ Trí Anh xác nhận
+6,Item đủ cỡ và không phải bộ phận xe?,yes,6 item (wb10 x2; wb12; wb13; wb16; wb19) đều lớn hơn 20 px. Đệm ghế sáng màu ở wb02 và wb10 không gán.,Vương; chờ Trí Anh xác nhận
+7,Box ôm phần nhìn thấy và occluded đúng?,yes,child_seat có trẻ đã bật occluded ở cả 8 ảnh (wb04; wb05; wb08; wb13; wb15; wb17; wb18; wb20); ghế trống tắt; người chỉ bị mép ảnh cắt tắt. Box wb18 đã ôm đủ bàn chân.,Vương; chờ Trí Anh xác nhận
+8,Đã lưu và export XML đủ thuộc tính?,yes,exports/after: OMS 20 ảnh và Pose 8 ảnh; checker 0 ERROR; XML không còn khối meta.,Vương; chờ Trí Anh xác nhận
