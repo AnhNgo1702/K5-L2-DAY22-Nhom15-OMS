@@ -3,7 +3,7 @@
 ## Thông tin nhóm
 
 - Tên nhóm: Nhóm 15
-- Level và ca: L2 (theo file phân công; cần đối chiếu LMS), ca chiều
+- Level và ca: L2, ca chiều
 - Mã gói đề: class-b-student
 - URL fork: https://github.com/AnhNgo1702/K5-L23-DAY22-Nhom15-OMS
 
